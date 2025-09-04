@@ -31,6 +31,31 @@ fn main() {
     println!("{}", age); // ✅ works fine
 
 
+
+    let mut greeting = String::from("Hello");
+    println!("Before: {}", greeting);
+
+    add_name(&mut greeting);
+    println!("After: {}", greeting);
+
+    print_len(&greeting);
+
+    println!("Final greeting: {}", greeting);
+
+
+    let word = String::from("RustProgramming");
+    let slice = &word[0..4]; // slice of first 4 characters
+    print_slice_content(slice);
+
+    let mut list = [1,2,3,4,5,6,7];
+    let slice2 = &mut list[2..5]; 
+    println!("Original slice: {:?}", slice2);
+
+    sum_slice(slice2);
+    println!("Sum of slice is {}", sum_slice(slice2));
+
+
+
 }
 
 fn print_name(n: String) {
@@ -44,4 +69,24 @@ fn print_name2(s: &String) {
 
 fn print_age(a: i32) {
     println!("Age: {}", a);
+}
+
+fn add_name(name: &mut String) {
+    name.push_str(" David");
+}   
+
+fn print_len(s: &String) {
+    println!("Length is {}", s.len());
+}
+
+fn print_slice_content(s: &str) {
+    println!("Slice content: {}", s);
+}
+
+fn sum_slice(s: &[i32]) -> i32 {
+    let mut sum = 0;
+    for item in s {
+        sum += item;
+    }
+    sum
 }
