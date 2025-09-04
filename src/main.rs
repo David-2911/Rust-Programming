@@ -42,6 +42,8 @@ fn main() {
         "Zero" 
     };
 
+    println!("The number is {}", sign);
+
     // While True loop in Python
     let mut counter = 0;
 
@@ -112,6 +114,10 @@ fn main() {
     println!("5 + 10 = {}", sum);
 
 
+    let (area, perimeter) = rectangle(5, 3);
+    println!("Area = {}, Perimeter = {}", area, perimeter);
+
+
     let sq = square(4);
     println!("Square of 4 is {}", sq);
 
@@ -122,6 +128,12 @@ fn main() {
 
 fn add(x: i32, y: i32) -> i32 {
     x + y  // last expression, no semicolon = return value
+}
+
+fn rectangle(length: i32, width: i32) -> (i32, i32) {
+    let area = length * width;
+    let perimeter = 2 * (length + width);
+    (area, perimeter)
 }
 
 fn square(a:i32) -> i32 {
