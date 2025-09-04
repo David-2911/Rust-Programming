@@ -65,9 +65,11 @@ fn main() {
 
     let c = Shape::Circle(2.0);
     let r = Shape::Rectangle { width: 3.0, height: 4.0 };
+    let s = Shape::Square(5.0);
 
     print_shape(c);
     print_shape(r);
+    print_shape(s);
 
 
 
@@ -133,3 +135,10 @@ fn divide(a: f64, b: f64) -> Result<f64, String> {
     }
 }
 
+fn action(traffic_light: TrafficLight) {
+    match traffic_light {
+        TrafficLight::Red => println!("Stop"),
+        TrafficLight::Yellow => println!("Slow down"),
+        TrafficLight::Green => println!("Go"),
+    }
+}
